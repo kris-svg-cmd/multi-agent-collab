@@ -1,0 +1,49 @@
+# Multi-Agent Collaboration Protocol Configuration
+# This file defines protocol settings for silm-agent-collab
+
+protocol_version: "1.0"
+
+# Permission settings
+permissions:
+  coordination_push_allowed: true
+  code_commit_requires_approval: true
+  code_push_requires_approval: true
+  merge_requires_approval: true
+  force_push_allowed: false
+
+# Session settings
+session:
+  default_lease_minutes: 180
+  heartbeat_interval_minutes: 30
+
+# Auto-takeover settings
+auto_takeover:
+  enabled: false
+  # When enabled, all conditions must be met:
+  # 1. Lease has expired
+  # 2. No new heartbeat
+  # 3. Original remote branch has no subsequent commits
+  # 4. No corresponding in-progress PR updates
+  # 5. Takeover Request has been created
+  # 6. Original Session records are fully preserved
+
+# Protected branches
+protected_branches:
+  - name: main
+    allow_force_push: false
+  - name: agent-sync
+    allow_force_push: false
+    allow_code: false
+
+# High-conflict scope items requiring extra checks
+high_conflict_scope:
+  - database_migration
+  - api_schema
+  - authentication
+  - shared_types
+  - global_configuration
+  - package_lock_files
+  - ci_cd_workflow
+  - routing
+  - global_state
+  - deployment_infrastructure
